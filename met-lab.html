@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>KPRIET – MET Lab Machine Usage Tracker</title>
+    <meta name="description" content="Track machine usage, duration, and outcomes for KPRIET Robotics & Maker Lab." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="met-lab.css" />
+</head>
+
+<body>
+
+    <!-- ═══════════════════ HEADER ═══════════════════ -->
+    <header class="app-header">
+        <div class="header-inner">
+            <div class="college-badge">
+                <div class="badge-icon">⚙️</div>
+                <div class="badge-text">
+                    <span class="college-name">KPRIET</span>
+                    <span class="lab-name">MET Lab · Machine Tracker</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ═══════════════════ PROGRESS BAR ═══════════════════ -->
+    <div class="progress-wrapper" id="progressWrapper">
+        <div class="progress-steps">
+            <div class="step active" id="step1Indicator">
+                <div class="step-circle">1</div>
+                <span class="step-label">User & Resource</span>
+            </div>
+            <div class="step-line" id="line12"></div>
+            <div class="step" id="step2Indicator">
+                <div class="step-circle">2</div>
+                <span class="step-label">Usage Details</span>
+            </div>
+            <div class="step-line" id="line23"></div>
+            <div class="step" id="step3Indicator">
+                <div class="step-circle">3</div>
+                <span class="step-label">Benefit & Submit</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════ MAIN CONTENT ═══════════════════ -->
+    <main class="container">
+
+        <!-- ─── PAGE 1 ─── -->
+        <div class="page active" id="page1">
+            <div class="section-card">
+                <div class="section-header">
+                    <span class="section-icon">👤</span>
+                    <h2 class="section-title">User Details</h2>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="userName">Full Name <span class="required">*</span></label>
+                    <input class="form-input" type="text" id="userName" placeholder="Enter your full name"
+                        autocomplete="name" />
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="rollNumber">Roll Number <span class="required">*</span></label>
+                    <input class="form-input" type="text" id="rollNumber" placeholder="e.g. 22EC001"
+                        autocomplete="off" />
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="phoneNumber">Phone Number <span class="required">*</span></label>
+                    <input class="form-input" type="tel" id="phoneNumber" placeholder="10-digit mobile number"
+                        maxlength="10" inputmode="numeric" pattern="[0-9]{10}" />
+                    <span class="field-hint">Enter exactly 10 digits</span>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="dateOfUsage">Date of Usage</label>
+                    <input class="form-input read-only" type="text" id="dateOfUsage" readonly />
+                </div>
+            </div>
+
+            <!-- Resource Selection -->
+            <div class="section-card">
+                <div class="section-header">
+                    <span class="section-icon">🔩</span>
+                    <h2 class="section-title">Select Resource / Machine <span class="required">*</span></h2>
+                    <p class="section-sub">Tap the machine you will be using</p>
+                </div>
+
+                <div class="resource-grid" id="resourceGrid">
+                    <!-- injected by JS -->
+                </div>
+                <div class="selection-badge" id="selectionBadge" style="display:none;">
+                    <span class="check-icon">✅</span>
+                    <span id="selectionBadgeText"></span>
+                </div>
+            </div>
+
+            <div class="nav-row">
+                <div></div>
+                <button class="btn btn-primary" id="nextBtn1" onclick="goToPage(2)">
+                    Next <span class="btn-arrow">→</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ─── PAGE 2 ─── -->
+        <div class="page" id="page2">
+            <div class="section-card">
+                <div class="section-header">
+                    <span class="section-icon">🛠️</span>
+                    <h2 class="section-title">Usage Details</h2>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="purpose">Purpose of Usage <span class="required">*</span></label>
+                    <textarea class="form-input form-textarea" id="purpose"
+                        placeholder="Describe why you are using this machine…" rows="3"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="startTime">Start Time</label>
+                    <input class="form-input" type="time" id="startTime" />
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="duration">
+                        How much time the machine will be used (estimated duration)
+                    </label>
+                    <div class="duration-input-wrap">
+                        <input class="form-input duration-input" type="number" id="duration"
+                            placeholder="e.g. 30 or 120" min="1" max="480" inputmode="numeric" />
+                        <span class="duration-unit">minutes</span>
+                    </div>
+                    <span class="field-hint">Enter number of minutes (e.g. 30, 60, 120)</span>
+                </div>
+            </div>
+
+            <!-- Revenue / Outcome -->
+            <div class="section-card">
+                <div class="section-header">
+                    <span class="section-icon">💰</span>
+                    <h2 class="section-title">Revenue / Outcome Value</h2>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="revenue">Revenue Generated using the machine</label>
+                    <div class="revenue-input-wrap">
+                        <span class="currency-prefix">₹</span>
+                        <input class="form-input revenue-input" type="number" id="revenue" placeholder="e.g. 1500"
+                            min="0" inputmode="numeric" />
+                    </div>
+                    <span class="field-hint">Enter value generated in Indian Rupees (₹)</span>
+                </div>
+            </div>
+
+            <div class="nav-row">
+                <button class="btn btn-outline" onclick="goToPage(1)">
+                    <span class="btn-arrow">←</span> Back
+                </button>
+                <button class="btn btn-primary" id="nextBtn2" onclick="goToPage(3)">
+                    Next <span class="btn-arrow">→</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ─── PAGE 3 ─── -->
+        <div class="page" id="page3">
+            <div class="section-card">
+                <div class="section-header">
+                    <span class="section-icon">🎓</span>
+                    <h2 class="section-title">Benefit & In-charge</h2>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="technicianName">Technician / In-charge Name</label>
+                    <input class="form-input" type="text" id="technicianName" placeholder="Name of the lab in-charge"
+                        autocomplete="off" />
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="studentsCount">Number of Students Benefited</label>
+                    <input class="form-input" type="number" id="studentsCount" placeholder="e.g. 5" min="1"
+                        inputmode="numeric" />
+                </div>
+
+                <!-- Summary preview -->
+                <div class="summary-box" id="summaryBox">
+                    <h3 class="summary-title">📋 Submission Summary</h3>
+                    <div class="summary-grid" id="summaryGrid"></div>
+                </div>
+            </div>
+
+            <div class="nav-row">
+                <button class="btn btn-outline" onclick="goToPage(2)">
+                    <span class="btn-arrow">←</span> Back
+                </button>
+                <button class="btn btn-submit" id="submitBtn" onclick="submitForm()">
+                    <span class="submit-icon">🚀</span> Submit Entry
+                </button>
+            </div>
+        </div>
+
+        <!-- ─── SUCCESS ─── -->
+        <div class="page" id="pageSuccess">
+            <div class="success-wrapper">
+                <div class="success-anim">
+                    <div class="success-ring"></div>
+                    <div class="success-check">✓</div>
+                </div>
+                <h2 class="success-title">Entry Recorded!</h2>
+                <p class="success-sub">Your machine usage has been successfully saved to the KPRIET MET Lab database.
+                </p>
+
+                <div class="success-detail-card" id="successDetail"></div>
+
+                <button class="btn btn-primary btn-full" onclick="resetForm()" style="margin-top:2rem;">
+                    Record Another Usage
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ─── LOADING OVERLAY ─── -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+        <p class="loading-text">Saving to KPRIET Lab Database…</p>
+    </div>
+
+    <!-- ─── ERROR TOAST ─── -->
+    <div class="toast-error" id="toastError"></div>
+
+    <script src="met-lab.js"></script>
+</body>
+
+</html>
